@@ -6,3 +6,4 @@ url: https://github.com/bemeier/schiffre
 requires: [schiffre]
 features:
   - keys
+  - studio

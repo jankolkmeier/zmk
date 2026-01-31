@@ -1,0 +1,5 @@
+board:
+  name: schiffre_nrf
+  vendor: bemeier
+  socs:
+    - name: nrf52840

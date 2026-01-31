@@ -6,6 +6,8 @@
 
 /dts-v1/;
 #include <nordic/nrf52840_qiaa.dtsi>
+#include <common/nordic/nrf52840_uf2_boot_mode.dtsi>
+
 #include "schiffre_pins.dtsi"
 #include "schiffre_nrf-pinctrl.dtsi"
 
@@ -29,7 +31,7 @@
 
 	EXT_POWER {
 		compatible = "zmk,ext-power-generic";
-        init-delay-ms = <20>;
+        init-delay-ms = <50>;
 		control-gpios = <&gpio0 10 GPIO_ACTIVE_HIGH>;
 	};
 
@@ -39,6 +41,11 @@
 		output-ohms = <2000000>;
 		full-ohms = <(1000000 + 2000000)>;
 	};
+};
+
+
+&reg1 {
+    regulator-initial-mode = <NRF5X_REG_MODE_DCDC>;
 };
 
 &adc {
