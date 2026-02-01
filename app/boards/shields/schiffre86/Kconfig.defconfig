@@ -1,7 +1,7 @@
 # Copyright (c) 2020 The ZMK Contributors
 # SPDX-License-Identifier: MIT
 
-if SHIELD_SCHIFFRENRF
+if SHIELD_SCHIFFRE86
 
 config ZMK_KEYBOARD_NAME
 	default "schiffre86"
