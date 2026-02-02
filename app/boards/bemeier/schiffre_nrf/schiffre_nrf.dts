@@ -32,7 +32,7 @@
 	EXT_POWER {
 		compatible = "zmk,ext-power-generic";
         init-delay-ms = <50>;
-		control-gpios = <&gpio0 10 GPIO_ACTIVE_HIGH>;
+		control-gpios = <&gpio0 9 GPIO_ACTIVE_LOW>;
 	};
 
 	vbatt: vbatt {
@@ -58,6 +58,18 @@
 
 &gpio0 {
 	status = "okay";
+	
+	ext_power_hog: ext_power_hog {
+		gpio-hog;
+		gpios = <9 GPIO_ACTIVE_LOW>;
+		output-high;
+	};
+
+	blue_led_hog: blue_led_hog {
+		gpio-hog;
+		gpios = <10 GPIO_ACTIVE_HIGH>;
+		output-low;
+	};
 };
 
 &gpio1 {
